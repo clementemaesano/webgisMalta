@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>WebGIS Malta</title>
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/cesium@1.130/Build/Cesium/Widgets/widgets.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}"
+  >
+</head>
+
+<body>
+
+  <div id="toolbar">
+
+    <label>
+      Anno
+      <select id="yearSelect">
+        <option value="2017">2017</option>
+        <option value="2018">2018</option>
+        <option value="2019">2019</option>
+        <option value="2020" selected>2020</option>
+        <option value="2021">2021</option>
+        <option value="2022">2022</option>
+        <option value="2023">2023</option>
+        <option value="2024">2024</option>
+        <option value="2025">2025</option>
+      </select>
+    </label>
+
+    <label>
+      Periodo
+      <select id="periodSelect">
+        <option value="P1">P1 Jan-Mar</option>
+        <option value="P2" selected>P2 Apr-Giu</option>
+        <option value="P3">P3 Lug-Set</option>
+        <option value="P4">P4 Ott-Dic</option>
+      </select>
+    </label>
+
+    <label>
+      Classe
+      <select id="lulcSelect">
+        <option value="all"selected>Tutte le classi</option>
+        <option value="0">LULC 0</option>
+        <option value="1">LULC 1</option>
+        <option value="2">LULC 2</option>
+        <option value="3">LULC 3</option>
+        <option value="4">LULC 4</option>
+        <option value="5">LULC 5</option>
+      </select>
+    </label>
+
+    <button id="showButton" type="button">
+      Mostra
+    </button>
+
+  </div>
+
+  <div id="statsPanel">
+    Seleziona anno, periodo e classe.
+  </div>
+
+  <div id="cesiumContainer"></div>
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/cesium@1.130/Build/Cesium/Cesium.js">
+  </script>
+
+  <script
+    src="{{ url_for('static', filename='app.js') }}">
+  </script>
+
+</body>
+</html>
